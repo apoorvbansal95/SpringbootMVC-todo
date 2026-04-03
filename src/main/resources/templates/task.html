@@ -1,0 +1,21 @@
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <title>Todo application</title>
+</head>
+<body>
+<form action="/addtodo" method="post">
+<input type="text" name="taskContent" placeholder="Write your task">
+    <button type="submit">ADD TODO</button>
+</form>
+
+<ul>
+    <li th:each="todo: ${listOfAllTodos}">
+        <form th:action="@{/updatetodo/{id}(id=${todo.id})}" method="post">
+        <input type="text" th:value="${todo.taskContent}" name="taskContent">
+        <input type="checkbox" th:value="${todo.taskContent}" th:checked="${todo.taskStatus}" name="taskStatus">
+        <button type="submit">UPDATE</button>
+        </form>
+    </li>
+</ul>
+</body>
+</html>
